@@ -4,8 +4,8 @@ RomCleaner is an Android storage-cleaning app by **resilien.id**. It combines
 system-cleaning tools with a dedicated WhatsApp media cleaner in one calm,
 review-first interface.
 
-> Current stage: interactive UI mockup and product specification. No cleaning
-> engine or APK has been released yet.
+> Current stage: interactive UI mockup plus a read-only Android scanner
+> prototype (0.1.0). The scanner cannot delete, move, or rename files.
 
 ## Product principles
 
@@ -39,9 +39,23 @@ review-first interface.
 ## Repository layout
 
 ```text
-docs/       Product and design specifications
+app/        Android scanner prototype source
+docs/       Product, design, and scanner specifications
 mockup/     Standalone interactive HTML mockup
+build.sh    Framework-only APK build script
 ```
+
+## Build the scanner prototype
+
+Requirements: JDK 17, Android platform 34, and build-tools 34.0.0.
+
+```bash
+export ANDROID_SDK_ROOT="$HOME/Android/Sdk"
+./build.sh
+```
+
+The debug-signed APK is written to `dist/RomCleaner-0.1.0.apk`. See
+[`docs/SCANNER_V0_1.md`](docs/SCANNER_V0_1.md) for scope and safety limits.
 
 ## Developer
 

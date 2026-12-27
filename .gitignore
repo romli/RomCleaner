@@ -9,9 +9,15 @@ captures/
 .externalNativeBuild/
 .cxx/
 
+# Build output
+dist/
+*.apk
+*.idsig
+
 # Signing and secrets
 *.jks
 *.keystore
+debug.keystore
 keystore.properties
 .env
 .env.*
